@@ -13,10 +13,9 @@ data = joblib.load(model_path)
 
 model = data['model']
 features = data['features']  # list of 39 feature names
-ohe = data.get('ohe', None)
+# ohe = data.get('ohe', None)
 label_encoders = data.get('label_encoders', {})
 threshold = data.get('threshold') 
-print("threshold:", threshold)
 st.title("Customer Churn Prediction")
 st.write("Fill in the customer details below and hit Predict")
 
@@ -77,14 +76,14 @@ if predict_button:
             df_input[col] = le.transform(df_input[col])
 
     # 4. Apply OneHotEncoder if exists
-    if ohe:
-        try:
-            df_ohe = pd.DataFrame(ohe.transform(df_input[ohe.feature_names_in_]).toarray(),
-                                  columns=ohe.get_feature_names_out())
-            df_input = df_ohe
-        except:
-            # In case some expected columns missing, fill zeros
-            df_input = pd.DataFrame(0, index=np.arange(1), columns=ohe.get_feature_names_out())
+    # if ohe:
+    #     try:
+    #         df_ohe = pd.DataFrame(ohe.transform(df_input[ohe.feature_names_in_]).toarray(),
+    #                               columns=ohe.get_feature_names_out())
+    #         df_input = df_ohe
+    #     except:
+    #         # In case some expected columns missing, fill zeros
+    #         df_input = pd.DataFrame(0, index=np.arange(1), columns=ohe.get_feature_names_out())
 
     # 5. Reindex to match model features
     df_input = df_input.reindex(columns=features, fill_value=0)
